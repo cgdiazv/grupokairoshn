@@ -53,7 +53,7 @@ export const siteConfig = {
   tagline: "Soluciones 3PL y transporte internacional de carga",
   description:
     "Operador logístico 3PL y agente de carga internacional en Honduras. Coordinamos transporte marítimo, aéreo y terrestre, gestión aduanera, logística integral puerta a puerta y seguros de carga.",
-  domain: "https://grupokairoshn.com",
+  domain: "https://www.grupokairoshn.com",
   locale: "es_HN",
   seo: {
     ogImage: "/hero-logistics-bg.jpg",
