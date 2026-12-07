@@ -349,11 +349,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Nuestros Compromisos (2-Column Split with 5 Hairline Pillars) */}
+      {/* 5. Nuestros Compromisos (Editorial Header + Large Brand Emblem + Clean Bento Grid) */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-crimson">
                 <span className="h-[2px] w-5 bg-brand-crimson" />
                 <span>Nuestros Compromisos</span>
@@ -361,7 +361,7 @@ export default function HomePage() {
               <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.025em] leading-tight text-brand-charcoal sm:text-4xl">
                 Un aliado para la logística que exige más.
               </h2>
-              <p className="mt-5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                 En {siteConfig.name} acompañamos cada embarque de principio a
                 fin, conectando proveedores, agentes internacionales,
                 transportistas y aliados aduaneros con comunicación clara y
@@ -376,27 +376,44 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2">
-              {siteConfig.commitments.map((commitment) => (
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
+              <Image
+                src={siteConfig.media.logo}
+                alt={`${siteConfig.name} — ${siteConfig.tagline}`}
+                width={1280}
+                height={975}
+                sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 288px"
+                className="h-auto w-56 object-contain sm:w-64 lg:w-72"
+              />
+            </div>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {siteConfig.commitments.map((commitment, index) => {
+              const spanClass =
+                index < 3
+                  ? "lg:col-span-2"
+                  : index === 3
+                    ? "lg:col-span-3"
+                    : "sm:col-span-2 lg:col-span-3";
+
+              return (
                 <div
                   key={commitment.id}
-                  className="border-b border-border-subtle pb-5"
+                  className={`bg-surface-muted p-6 sm:p-7 ${spanClass}`}
                 >
-                  <div className="flex items-center gap-2.5">
-                    <ServiceIcon
-                      name={commitment.icon}
-                      className="h-4 w-4 text-brand-crimson shrink-0"
-                    />
-                    <h3 className="text-sm font-bold text-brand-charcoal">
-                      {commitment.title}
-                    </h3>
+                  <div className="inline-flex h-10 w-10 items-center justify-center bg-white text-brand-crimson">
+                    <ServiceIcon name={commitment.icon} className="h-5 w-5" />
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                  <h3 className="mt-4 text-base font-bold text-brand-charcoal">
+                    {commitment.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {commitment.description}
                   </p>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
