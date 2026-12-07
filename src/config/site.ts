@@ -31,6 +31,8 @@ export interface LogisticsService {
   highlights: string[];
   closingNote: string;
   icon: CoreServiceIcon;
+  image: string;
+  imageAlt: string;
 }
 
 export interface CommitmentItem {
@@ -47,6 +49,22 @@ export interface ServiceCategory {
   shortDescription: string;
   icon: ProjectServiceIcon;
 }
+
+const siteMedia = {
+  logo: "/logo.webp",
+  heroBackground: "/hero-logistics-bg.jpg",
+  integratedLogistics: "/logistica-integral-3pl.jpg",
+  modalityAir: "/modalidad-aereo.jpg",
+  modalityLand: "/modalidad-terrestre.jpg",
+  modalityCustoms: "/modalidad-aduanas.jpg",
+  modalityInsurance: "/modalidad-seguros.jpg",
+  heroForklift:
+    "/descarga-montacargas-hyster-maquinaria-industrial-honduras-grupo-kairos.webp",
+  projectCargoManeuver:
+    "/maniobra-carga-sobredimensionada-project-cargo-honduras-grupo-kairos.webp",
+  heavyTransportPortrait:
+    "/transporte-carga-pesada-maquinaria-industrial-san-pedro-sula-grupo-kairos.webp",
+} as const;
 
 export const siteConfig = {
   name: "Grupo Kairos",
@@ -80,21 +98,7 @@ export const siteConfig = {
     { label: "Servicios", href: "/servicios" },
     { label: "Contacto", href: "/contacto" },
   ] as const,
-  media: {
-    logo: "/logo.webp",
-    heroBackground: "/hero-logistics-bg.jpg",
-    integratedLogistics: "/logistica-integral-3pl.jpg",
-    modalityAir: "/modalidad-aereo.jpg",
-    modalityLand: "/modalidad-terrestre.jpg",
-    modalityCustoms: "/modalidad-aduanas.jpg",
-    modalityInsurance: "/modalidad-seguros.jpg",
-    heroForklift:
-      "/descarga-montacargas-hyster-maquinaria-industrial-honduras-grupo-kairos.webp",
-    projectCargoManeuver:
-      "/maniobra-carga-sobredimensionada-project-cargo-honduras-grupo-kairos.webp",
-    heavyTransportPortrait:
-      "/transporte-carga-pesada-maquinaria-industrial-san-pedro-sula-grupo-kairos.webp",
-  } as const,
+  media: siteMedia,
   contact: {
     address: "San Pedro Sula, Cortés, Honduras",
     phoneDisplay: "(504) 8833-9844",
@@ -133,6 +137,9 @@ export const siteConfig = {
       closingNote:
         "Eficiencia marítima pensada para la rentabilidad y continuidad de tu operación.",
       icon: "Ship",
+      image: siteMedia.heroBackground,
+      imageAlt:
+        "Buque portacontenedores y grúas portuarias para transporte marítimo internacional FCL y LCL",
     },
     {
       id: "transporte-aereo",
@@ -156,6 +163,9 @@ export const siteConfig = {
       closingNote:
         "Cuando el tiempo es crítico, conectamos tu carga con el destino que tu operación exige.",
       icon: "Plane",
+      image: siteMedia.modalityAir,
+      imageAlt:
+        "Avión carguero en pista durante carga de contenedores aéreos internacionales",
     },
     {
       id: "transporte-terrestre",
@@ -181,6 +191,9 @@ export const siteConfig = {
       closingNote:
         "Conectamos rutas, mercados y oportunidades para impulsar tu negocio.",
       icon: "Truck",
+      image: siteMedia.modalityLand,
+      imageAlt:
+        "Camión de transporte terrestre de carga FTL y LTL en carretera",
     },
     {
       id: "gestion-aduanera",
@@ -205,6 +218,9 @@ export const siteConfig = {
       closingNote:
         "Tu tranquilidad operativa también forma parte de nuestra logística.",
       icon: "FileCheck2",
+      image: siteMedia.modalityCustoms,
+      imageAlt:
+        "Contenedores sellados en recinto portuario listos para despacho y gestión aduanera",
     },
     {
       id: "logistica-integral",
@@ -230,6 +246,9 @@ export const siteConfig = {
       closingNote:
         "Un solo aliado estratégico para integrar todas tus necesidades logísticas.",
       icon: "Layers",
+      image: siteMedia.integratedLogistics,
+      imageAlt:
+        "Centro de distribución y logística integral multimodal 3PL con contenedores, camiones y carga aérea",
     },
     {
       id: "seguros-de-carga",
@@ -253,6 +272,9 @@ export const siteConfig = {
       closingNote:
         "Tu mercancía representa una inversión; te ayudamos a protegerla durante todo su recorrido.",
       icon: "ShieldCheck",
+      image: siteMedia.modalityInsurance,
+      imageAlt:
+        "Maquinaria industrial y cajas de exportación aseguradas y sujetas para protección de carga en tránsito",
     },
   ] satisfies LogisticsService[],
   commitments: [

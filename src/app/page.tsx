@@ -193,14 +193,31 @@ export default function HomePage() {
             {siteConfig.services.map((service, index) => (
               <article
                 key={service.id}
-                className="flex flex-col justify-between border-b border-border-subtle pb-8"
+                className="group flex flex-col justify-between border-b border-border-subtle pb-8"
               >
                 <div>
-                  <p className="font-mono text-xs font-semibold text-brand-crimson">
+                  <Link
+                    href={`/servicios#${service.slug}`}
+                    className="relative block aspect-[16/10] w-full overflow-hidden border border-border-subtle bg-brand-charcoal"
+                  >
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-charcoal/30 via-transparent to-transparent"
+                    />
+                  </Link>
+
+                  <p className="mt-5 font-mono text-xs font-semibold text-brand-crimson">
                     {String(index + 1).padStart(2, "0")} /{" "}
                     {String(siteConfig.services.length).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-3 text-xl font-bold tracking-tight text-brand-charcoal">
+                  <h3 className="mt-2.5 text-xl font-bold tracking-tight text-brand-charcoal">
                     {service.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
